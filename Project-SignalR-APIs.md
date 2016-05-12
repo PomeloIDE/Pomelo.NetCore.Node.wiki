@@ -276,3 +276,20 @@
 **介绍**
 
 该方法被Invoke时，节点会调用`git diff`来获取当前分支中未commit的信息，并整理为JSON形式，通过回调客户端的[OnGitDiffReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnGitDiffReceived)方法返回这些内容。
+
+----------
+
+### GitCommit
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+标题 | string | Git Commit标题
+内容 | string | Git commit描述
+
+**介绍**
+
+该方法被Invoke时，节点会调用`git commit`和`git push`，完成后回调客户端的[OnGitLogsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnGitLogsReceived)
+
