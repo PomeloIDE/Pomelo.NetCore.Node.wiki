@@ -120,3 +120,18 @@
 **介绍**
 
 该方法被Invoke时，节点端将重命名指定的文件夹。修改成功将回调客户端的[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法，若失败将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
+### AutoComplete
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+文件相对路径 | string | 表示欲执行代码联想的代码文件的响度路径
+行号 | int | 欲执行代码联想的位置（行）
+列号 | int | 欲执行代码联想的位置（列）
+代码内容 | string | 客户端传递的当前编辑中的代码内容
+
+**介绍**
+该方法被Invoke时，将调用OmniSharp HOST的autocomplete接口，如果调用出错，则不执行任何动作，若调用成功，则回调客户端的[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法，将全部OmniSharp反馈的JSON内容反馈给客户端。
