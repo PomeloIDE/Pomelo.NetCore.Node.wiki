@@ -61,11 +61,16 @@
 ----------
 
 ### CreateFolder
+
+**参数列表**
+
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-欲创建文件夹的目录 | string | 将在这个目录下创建文件夹
+欲创建文件夹的目录 | string | 将在这个目录下创建文件夹，留空表示在根目录创建
 文件夹名称 | string | 欲创建的文件夹的名称
+
+**介绍**
 
 该方法被Invoke时，节点端将在指定位置创建文件夹，如果文件夹创建失败（如文件夹已经存在的情况）将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。若成功，则回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法。
 
@@ -73,9 +78,41 @@
 
 ### RemoveFolder
 
+**参数列表**
+
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
 文件夹相对路径 | string | 将删除这个目录及这个目录下的全部子文件
 
+**介绍**
+
 该方法被Invoke时，节点端将删除指定的文件夹，如果删除过程中发生异常将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。若成功，则回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法。
+
+-----------
+
+### RenameFile
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+文件所在目录 | string | 欲修改文件名的文件所在目录
+当前文件名 | string | 欲修改文件名的文件当前的文件名
+新文件名 | string | 欲修改成的文件名
+
+**介绍**
+
+该方法被Invoke时，节点端将重命名指定的文件。修改成功将回调客户端的[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法，若失败将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
+### RenameFolder
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+欲重命名的文件夹所在目录 | string | 表示欲重命名的文件夹在该目录下，留空表示欲重命名的文件夹在根目录下。
+当前名称 | string | 文件夹的当前名称
+新名称 | string | 文件夹重命名后的名称
