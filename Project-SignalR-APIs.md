@@ -8,7 +8,7 @@
 
 **介绍**
 
-该方法被Invoke时，会在拼合后的绝对路径中启动OmniSharp服务端，并在节点端端口占用表中检查，避免OmniSharp端口冲突（默认情况下OmniSharp端口为2000）。
+该方法被Invoke时，会检测项目是否被Clone过，如果没有Clone则执行Clone动作。克隆完毕或已经存在项目则节点端会在拼合后的绝对路径中启动OmniSharp服务端，并在节点端端口占用表中检查，避免OmniSharp端口冲突（默认情况下OmniSharp端口为2000）。
 
 获取该项目的全部分支，并回调客户端的[OnBranchesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnBranchesReceived)方法。
 
@@ -293,3 +293,14 @@
 
 该方法被Invoke时，节点会调用`git commit`和`git push`，完成后回调客户端的[OnGitLogsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnGitLogsReceived)
 
+### GitPull
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+
+**介绍**
+
+该方法被Invoke时，节点端会调用`git pull`更新代码，同时重新生成文件目录树、重新获取分支等信息，回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)、[OnBranchesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnBranchesReceived)方法。
