@@ -24,3 +24,18 @@
 **介绍**
 
 该方法被Invoke时，节点端会读取该文件全部文本，如果读取成功，将回调客户端[OnFileReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnFileReceived)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
+### WriteFile
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+文件相对路径 | string | 欲创建文件的相对路径
+文件内容| string | -
+
+**介绍**
+
+该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建，如果写入成功，将回调客户端[OnFileSaved](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnFileSaved)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
