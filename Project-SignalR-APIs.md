@@ -5,6 +5,9 @@
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+SSH Key | string | git所需要的ssh key
+Name | string | git所需要的昵称
+Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
