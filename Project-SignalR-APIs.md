@@ -37,7 +37,7 @@
 
 **介绍**
 
-该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建，如果写入成功，将回调客户端[OnFileSaved](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnFileSaved)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建（如果文件不存在，则节点将额外调用客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法），如果写入成功，将回调客户端[OnFileSaved](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnFileSaved)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
 
 ### RemoveFile
 
