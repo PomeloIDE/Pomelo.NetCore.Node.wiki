@@ -10,7 +10,9 @@
 
 该方法被Invoke时，会在拼合后的绝对路径中启动OmniSharp服务端，并在节点端端口占用表中检查，避免OmniSharp端口冲突（默认情况下OmniSharp端口为2000）。
 
-如果项目没有找到或其他原因导致该方法逻辑不能正常运行，将回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法
+获取该项目当前分支，并回调客户端的[OnBranchSwitched](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnBranchSwitched)方法。
+
+如果项目没有找到或其他原因导致该方法逻辑不能正常运行，将回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法。
 
 ----------
 
@@ -216,3 +218,18 @@
 **介绍**
 
 该方法被Invoke时，节点端将通过标准输入流向控制台输入指定的字符。该方法不回调客户端方法。
+
+----------
+
+### SwitchBranch
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+目标分支 | string | 欲切换至的分支
+
+**介绍**
+
+该方法被Invoke时，节点端将调用`git branch`切换分支，切换完毕后分别调用客户端的[OnBranchSwitched](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnBranchSwitched)及[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)。
