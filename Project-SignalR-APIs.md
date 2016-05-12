@@ -201,4 +201,16 @@
 
 **介绍**
 
-该方法被Invoke时，将调用`dnu restore`或`dotnet restore`。然后即执行传递的命令。运行后，将回调客户端的[OnProjectRun](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnProjectRun)方法。每当控制台输出时，将回调客户端的[OnConsoleOutput](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnConsoleOutput)方法。若运行失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+该方法被Invoke时，将调用`dnu restore`或`dotnet restore`。然后即执行传递的命令。运行后节点端会生成一个会话ID，与进程一一对应，同时回调客户端的[OnProjectRun](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnProjectRun)方法，将会话ID一并传递。每当控制台输出时，将回调客户端的[OnConsoleOutput](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnConsoleOutput)方法。若运行失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
+### ConsoleWrite
+
+**参数列表**
+
+会话ID | string | 在执行RunCommand命令时由节点端提供的ID（用于与进程对应的）
+顺序 | int | 防止后键入的字符先被写入标准输入流
+字符 | char | 键入的字符
+
+**介绍**
+
+该方法被Invoke时，节点端将通过标准输入流向控制台输入指定的字符。该方法不回调客户端方法。
