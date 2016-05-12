@@ -172,3 +172,19 @@
 **介绍**
 
 该方法被Invoke时，将调用OmniSharp HOST的highlight接口，如果调用出错，则不执行任何动作，若调用成功，则回调客户端的[OnHighlightJsonReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnHighlightJsonReceived)方法，将全部OmniSharp反馈的JSON内容反馈给客户端。
+
+----------
+
+### GetCommands
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+
+**介绍**
+
+该方法被Invoke时，将获取整个项目目录，读取全部的project.json文件，并分析提取出项目的标题以及project.json中的commands。JSON格式如下：{ "project1": [ "web", "ef", "kestrel" ], "project2": ["test"] }。如果成功，则回调客户端中的[OnCommandsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnCommandsReceived)方法。若失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+
+----------
