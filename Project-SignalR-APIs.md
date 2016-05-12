@@ -185,6 +185,20 @@
 
 **介绍**
 
-该方法被Invoke时，将获取整个项目目录，读取全部的project.json文件，并分析提取出项目的标题以及project.json中的commands。JSON格式如下：{ "project1": [ "web", "ef", "kestrel" ], "project2": ["test"] }。如果成功，则回调客户端中的[OnCommandsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnCommandsReceived)方法。若失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
+该方法被Invoke时，将获取整个项目目录，读取全部的project.json文件，并分析提取出项目的标题以及project.json中的commands。JSON格式如下：{ "project1": { "commands": [ "web", "ef", "kestrel" ], path: "/src/project1" }, "project2": { "commands": ["test"], "path": "/src/project2" } }。如果成功，则回调客户端中的[OnCommandsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnCommandsReceived)方法。若失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
 
 ----------
+
+### RunCommand
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+命令 | string | 如web、ef或kestrel等在project.json中commands段中定义的命令。
+项目路径 | string | 该command所属的project.json所在路径
+
+**介绍**
+
+该方法被Invoke时，将调用`dnu restore`或`dotnet restore`。然后即执行传递的命令。运行后，将回调客户端的[OnProjectRun](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnProjectRun)方法。每当控制台输出时，将回调客户端的[OnConsoleOutput](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnConsoleOutput)方法。若运行失败则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
