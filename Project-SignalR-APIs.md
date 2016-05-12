@@ -116,3 +116,7 @@
 欲重命名的文件夹所在目录 | string | 表示欲重命名的文件夹在该目录下，留空表示欲重命名的文件夹在根目录下。
 当前名称 | string | 文件夹的当前名称
 新名称 | string | 文件夹重命名后的名称
+
+**介绍**
+
+该方法被Invoke时，节点端将重命名指定的文件夹。修改成功将回调客户端的[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnDirectoryTreeReceived)方法，若失败将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###ShowMessage)方法反馈错误信息。
