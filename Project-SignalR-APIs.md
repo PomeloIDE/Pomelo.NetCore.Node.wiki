@@ -158,3 +158,17 @@
 该方法被Invoke时，将调用OmniSharp HOST的codecheck接口，如果调用出错，则不执行任何动作，若调用成功，则回调客户端的[OnCodeCheckJsonReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnCodeCheckJsonReceived)方法，将全部OmniSharp反馈的JSON内容反馈给客户端。
 
 ----------
+
+### Highlight
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+文件相对路径 | string | 表示欲执行代码高亮的代码文件相对路径
+代码内容 | string | 客户端传递的当前编辑中的代码内容
+
+**介绍**
+
+该方法被Invoke时，将调用OmniSharp HOST的highlight接口，如果调用出错，则不执行任何动作，若调用成功，则回调客户端的[OnHighlightJsonReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/UI-SignalR-APIs/###OnHighlightJsonReceived)方法，将全部OmniSharp反馈的JSON内容反馈给客户端。
