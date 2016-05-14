@@ -80,7 +80,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端将在指定位置创建文件夹，如果创建成功，返回`{"isSucceeded": true, "msg": "创建成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件，返回`{"isSucceeded": true, "msg": "文件夹已存在}`。
+该方法被Invoke时，节点端将在指定位置创建文件夹，如果创建成功，返回`{"isSucceeded": true, "msg": "创建成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 若文件夹已存在，返回`{"isSucceeded": true, "msg": "文件夹已存在}`。
 
 -----------
 
