@@ -49,7 +49,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建，如果写入成功，返回`{"isSucceeded": true, "isNew": 是否是新文件}`。若失败则返回`{"isSucceeded": false, "msg": "错误详情"}`。如果被修改文件的文件名为`project.json`则需要执行`dnu restore`或`dotnet restore`。
+该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建，如果写入成功，返回`{"isSucceeded": true, "isNew": 是否是新文件, "hasRestore" = 是否需要restore, "isRestored" = 是否已经restore}`。若失败则返回`{"isSucceeded": false, "msg": "错误详情"}`。如果被修改文件的文件名为`project.json`则需要执行`dnu restore`或`dotnet restore`。
 
 ----------
 
