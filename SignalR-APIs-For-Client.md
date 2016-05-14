@@ -276,10 +276,11 @@ Email | string | git所需要的电子邮箱地址
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-Coomit hash | string | Commit 的 hash
+Commit hash | string | Commit 的 hash
 **介绍**
 
-该方法被Invoke时，节点会调用`git diff <commit>` 来获取commit 的修改信息
+该方法被Invoke时，节点会调用`git diff` 来获取commit 的修改信息。
+等同于 该commit 和 该commit 的 parent 的内容 diff
 
 
 ### GetUncommitDiff
@@ -289,7 +290,7 @@ Coomit hash | string | Commit 的 hash
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-|   |
+|
 **介绍**
 
 该方法被Invoke时，节点会调用`git diff`来获取当前分支中未commit的信息，并整理为JSON形式，通过回调客户端的[OnGitDiffReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnGitDiffReceived)方法返回这些内容。
