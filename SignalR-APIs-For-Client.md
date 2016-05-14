@@ -95,7 +95,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端将删除指定的文件夹，如果删除过程中发生异常将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###ShowMessage)方法反馈错误信息。若成功，则回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)方法。
+该方法被Invoke时，节点端将删除指定的文件夹，如果删除成功，返回`{"isSucceeded": true, "msg": "删除成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件夹，返回`{"isSucceeded": true, "msg": "文件夹不存在}`。
 
 -----------
 
