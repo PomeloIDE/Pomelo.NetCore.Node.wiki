@@ -60,11 +60,11 @@ Email | string | git所需要的电子邮箱地址
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-文件相对路径 | string | 欲创建文件的相对路径
+文件相对路径 | string | 欲删除文件的相对路径
 
 **介绍**
 
-该方法被Invoke时，节点端将删除指定的文件，如果删除成功，节点端将重新分析文件结构，并回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###ShowMessage)方法反馈错误信息。
+该方法被Invoke时，节点端将删除指定的文件，如果删除成功，返回。若失败则回调客户端`{"isSucceeded": false, "msg": "删除成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件，返回`{"isSucceeded": false, "msg": "文件不存在}`。
 
 ----------
 
