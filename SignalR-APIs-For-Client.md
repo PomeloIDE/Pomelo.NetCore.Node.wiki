@@ -112,8 +112,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端将重命名指定的文件。修改成功将回调客户端的[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)方法，若失败将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###ShowMessage)方法反馈错误信息。
-
+该方法被Invoke时，节点端将重命名指定的文件。如果修改成功，返回`{"isSucceeded": true, "msg": "重命名成功}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`，如果当前文件不存在，返回`{"isSucceeded": false, "msg": "源文件不存在}`，如果新文件已存在，返回`{"isSucceeded": false, "msg": "目标文件已存在}`。
 ----------
 
 ### RenameFolder
