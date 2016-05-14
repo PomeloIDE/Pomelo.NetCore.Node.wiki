@@ -33,7 +33,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端会读取该文件全部文本，如果读取成功，返回`{"isSucceeded": true, "msg":"文件内容"}`。若失败则返回`{"isSucceeded": false, "msg":"错误详情"}`
+该方法被Invoke时，节点端会读取该文件全部文本，如果读取成功，返回`{"isSucceeded": true, "msg": "文件内容"}`。若失败则返回`{"isSucceeded": false, "msg": "错误详情"}`
 
 ----------
 
@@ -49,7 +49,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建（如果文件不存在，则节点将额外调用客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)方法），如果写入成功，将回调客户端[OnFileSaved](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnFileSaved)方法。若失败则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###ShowMessage)方法反馈错误信息。如果被修改文件的文件名为`project.json`则需要执行`dnu restore`或`dotnet restore`。
+该方法被Invoke时，节点端向指定目标写入内容，如果该文件不存在则会自动创建，如果写入成功，返回`{"isSucceeded": true, "isNew": 是否是新文件}`。若失败则返回`{"isSucceeded": false, "msg": "错误详情"}`。如果被修改文件的文件名为`project.json`则需要执行`dnu restore`或`dotnet restore`。
 
 ----------
 
