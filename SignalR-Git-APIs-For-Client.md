@@ -43,7 +43,7 @@ msg | string | 运行 git checkout的结果
 
 ----------
 
-### RemoveBranch
+### DeleteGitBranchs
 
 **参数列表**
 
@@ -54,9 +54,14 @@ msg | string | 运行 git checkout的结果
 
 **介绍**
 
-该方法被Invoke时，节点端会调用Git删除指定的分支，并重新获取Branches，并回调客户端的[OnBranchesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnBranchesReceived)。
+该方法被Invoke时，节点端会调用Git删除指定的分支
 
-注：不能删除当前活动的分支。
+注：无法删除当前活动的分支。
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | 运行git删除指令后的结果
 
 ### GetGitLogs
 
