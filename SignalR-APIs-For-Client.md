@@ -33,7 +33,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端会读取该文件全部文本，如果读取成功，返回`{"isSucceeded": true, "msg":"文件内容"}。若失败则返回`{"isSucceeded": false, "msg":"错误详情"}`
+该方法被Invoke时，节点端会读取该文件全部文本，如果读取成功，返回`{"isSucceeded": true, "msg":"文件内容"}`。若失败则返回`{"isSucceeded": false, "msg":"错误详情"}`
 
 ----------
 
