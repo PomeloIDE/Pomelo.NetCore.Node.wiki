@@ -64,7 +64,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端将删除指定的文件，如果删除成功，返回。若失败则回调客户端`{"isSucceeded": false, "msg": "删除成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件，返回`{"isSucceeded": false, "msg": "文件不存在}`。
+该方法被Invoke时，节点端将删除指定的文件，如果删除成功，返回`{"isSucceeded": true, "msg": "删除成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件，返回`{"isSucceeded": true, "msg": "文件不存在}`。
 
 ----------
 
@@ -80,7 +80,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，节点端将在指定位置创建文件夹，如果文件夹创建失败（如文件夹已经存在的情况）将回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###ShowMessage)方法反馈错误信息。若成功，则回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)方法。
+该方法被Invoke时，节点端将在指定位置创建文件夹，如果创建成功，返回`{"isSucceeded": true, "msg": "创建成功"}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`， 删除不存在文件，返回`{"isSucceeded": true, "msg": "文件夹已存在}`。
 
 -----------
 
