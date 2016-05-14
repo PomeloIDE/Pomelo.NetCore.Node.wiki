@@ -1,5 +1,79 @@
+### GetGitLogs
 
-### GetGitBranchs
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称(projectName) | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+
+**介绍**
+
+该方法被Invoke时，节点会调用Git获取最多近20条Commit记录.
+
+**返回值**
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+logs | list<Commit> | Commit记录
+
+**Commit**
+
+参数 | 类型 | 备注
+----|------|----
+Hash | string | 
+Author | string| 
+Email | string| 
+Additions | long| 
+Deletions | long| 
+FilesChange | long| 
+Datetime | long| 
+
+
+### GetCommitDiff
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+Commit hash | string | Commit 的 hash
+**介绍**
+
+该方法被Invoke时，节点会调用`git diff` 来获取commit 的修改信息。
+等同于 该commit 和 该commit 的 parent 的内容 diff
+
+**返回值**
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | diff 信息 （diff --git 格式）
+
+
+
+### GetUncommitDiff
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+
+**介绍**
+
+该方法被Invoke时，节点会调用`git diff`来获取当前分支中未commit的信息。
+
+**返回值**
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | diff 信息 （diff --git 格式）
+
+
+----------
+### GetGitBranches
 
 **参数列表**
 
@@ -17,7 +91,7 @@
 参数 | 类型 | 备注
 ----|------|----
 isSucceeded | bool | 是否成功切换
-branchs | list | 每个branch名字组成的数组
+branches | list | 每个branch名字组成的数组
 nowBranch | string | 当前的分支名称
 
 ----------
@@ -57,74 +131,76 @@ msg | string | 运行 git checkout的结果
 该方法被Invoke时，节点端会调用Git删除指定的分支
 
 注：无法删除当前活动的分支。
+**返回值**
 
 参数 | 类型 | 备注
 ----|------|----
 isSucceeded | bool | 是否成功切换
 msg | string | 运行git删除指令后的结果
 
-### GetGitLogs
+
+
+### CreateGitCommit
 
 **参数列表**
 
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+标题(title) | string | Git Commit标题
+内容(description) | string | Git commit描述
 
 **介绍**
 
-该方法被Invoke时，节点会调用Git获取最多近100条Commit记录，并整理为JSON形式，通过回调客户端的[OnGitLogsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnGitLogsReceived)方法返回这些日志。
+该方法被Invoke时，节点会调用`git commit`
 
-### GetCommitDiff
+**返回值**
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | 运行git删除指令后的结果
+
+### CreateGitPush
 
 **参数列表**
 
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-Commit hash | string | Commit 的 hash
+repository | string | 通常该值为空
+refspec | string | 通常该值为空
+
 **介绍**
 
-该方法被Invoke时，节点会调用`git diff` 来获取commit 的修改信息。
-等同于 该commit 和 该commit 的 parent 的内容 diff
+该方法被Invoke时，节点会调用`git commit <repository> <refspec>`
+将本地分支推送到远端
 
+**返回值**
 
-### GetUncommitDiff
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | 运行git删除指令后的结果
+
+### CreateGitPull
 
 **参数列表**
 
 参数 | 类型 | 备注
 ----|------|----
 项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-|
+repository | string | 通常该值为空
+refspec | string | 通常该值为空
+
 **介绍**
 
-该方法被Invoke时，节点会调用`git diff`来获取当前分支中未commit的信息，并整理为JSON形式，通过回调客户端的[OnGitDiffReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnGitDiffReceived)方法返回这些内容。
+该方法被Invoke时，节点会调用`git pull  <repository> <refspec>`
+将拉去远端数据到本地分支
 
-----------
-
-### GitCommit
-
-**参数列表**
+**返回值**
 
 参数 | 类型 | 备注
 ----|------|----
-项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-标题 | string | Git Commit标题
-内容 | string | Git commit描述
-
-**介绍**
-
-该方法被Invoke时，节点会调用`git commit`和`git push`，完成后回调客户端的[OnGitLogsReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnGitLogsReceived)
-
-### GitPull
-
-**参数列表**
-
-参数 | 类型 | 备注
-----|------|----
-项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-
-**介绍**
-
-该方法被Invoke时，节点端会调用`git pull`更新代码，同时重新生成文件目录树、重新获取分支等信息，回调客户端[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)、[OnBranchesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnBranchesReceived)方法。
+isSucceeded | bool | 是否成功切换
+msg | string | 运行git删除指令后的结果
