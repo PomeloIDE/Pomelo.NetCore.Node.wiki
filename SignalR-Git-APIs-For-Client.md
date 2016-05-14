@@ -10,11 +10,16 @@
 
 **介绍**
 
-该方法被Invoke时，将返回 branchs (list 该项目的所有分支)，
-nowBranch 当前分支。
+该方法被Invoke时，将运行 `git branch` 获取分支信息
 
+**返回值**
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+branchs | list | 每个branch名字组成的数组
+nowBranch | string | 当前的分支名称
 ----------
-### SwitchBranch
+### SwitchGitBranch
 
 **参数列表**
 
@@ -25,7 +30,13 @@ nowBranch 当前分支。
 
 **介绍**
 
-该方法被Invoke时，节点端将调用`git branch`切换分支，切换完毕后分别调用客户端的[OnBranchSwitched](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnBranchSwitched)、[OnDirectoryTreeReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnDirectoryTreeReceived)及[OnBranchesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnBranchesReceived)方法，以返回最新的分支信息。
+该方法被Invoke时，节点端将调用`git checkout`切换分支.
+
+**返回值**
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | 运行 git checkout的结果
 
 ----------
 
