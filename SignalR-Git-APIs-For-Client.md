@@ -13,11 +13,13 @@
 该方法被Invoke时，将运行 `git branch` 获取分支信息
 
 **返回值**
+
 参数 | 类型 | 备注
 ----|------|----
 isSucceeded | bool | 是否成功切换
 branchs | list | 每个branch名字组成的数组
 nowBranch | string | 当前的分支名称
+
 ----------
 ### SwitchGitBranch
 
@@ -33,6 +35,7 @@ nowBranch | string | 当前的分支名称
 该方法被Invoke时，节点端将调用`git checkout`切换分支.
 
 **返回值**
+
 参数 | 类型 | 备注
 ----|------|----
 isSucceeded | bool | 是否成功切换
