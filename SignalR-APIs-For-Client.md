@@ -227,6 +227,21 @@ Email | string | git所需要的电子邮箱地址
 
 ----------
 
+### GetGitBranchs
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+
+
+**介绍**
+
+该方法被Invoke时，将返回 branchs (list 该项目的所有分支)，
+nowBranch 当前分支。
+
+----------
 ### SwitchBranch
 
 **参数列表**
