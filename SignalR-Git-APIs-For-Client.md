@@ -117,7 +117,7 @@ msg | string | 运行 git checkout的结果
 
 ----------
 
-### DeleteGitBranchs
+### DeleteGitBranches
 
 **参数列表**
 
@@ -138,7 +138,27 @@ msg | string | 运行 git checkout的结果
 isSucceeded | bool | 是否成功切换
 msg | string | 运行git删除指令后的结果
 
+### CreateGitBranches
 
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+branchName | string | 分支名称
+baseBranchName | string | 新分支的父分支 （如果是 "", 将等同于 "master" ）
+
+**介绍**
+
+该方法被Invoke时，会创建本地分支 <branchName>
+
+
+**返回值**
+
+参数 | 类型 | 备注
+----|------|----
+isSucceeded | bool | 是否成功切换
+msg | string | 运行git指令后的结果
 
 ### CreateGitCommit
 
@@ -204,3 +224,21 @@ refspec | string | 通常该值为空
 ----|------|----
 isSucceeded | bool | 是否成功切换
 msg | string | 运行git删除指令后的结果
+
+----------
+----------
+
+** 远端分支创建和删除 **
+举个例子
+```
+创建本地分支 test1
+CreateGitBranches(<projectName>, "test1", "")
+
+创建本地分支 test2 rebase test1
+CreateGitBranches(<projectName>, "test2", "test1")
+
+创建远端分支 
+CreateGitPush(<projectName>,"origin", "test2")
+删除远端分支
+CreateGitPush(<projectName>,"origin", "--delete test2")
+```
