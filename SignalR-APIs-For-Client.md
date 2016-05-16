@@ -183,7 +183,7 @@ Email | string | git所需要的电子邮箱地址
 
 ----------
 
-### GetCommands
+### GetProjectInfo
 
 **参数列表**
 
@@ -193,7 +193,7 @@ Email | string | git所需要的电子邮箱地址
 
 **介绍**
 
-该方法被Invoke时，将获取整个项目目录，读取全部的project.json文件，并分析提取出项目的标题以及project.json中的commands。JSON格式如下：`{"ProjectCommands":[{"Title":"newtest","Commands":["web","test"],"Path":"\\newtest"}]}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`。
+该方法被Invoke时，将获取整个项目目录，读取全部的project.json文件，并分析提取出项目的标题以及project.json中的位置。JSON格式如下：`{"Project":[{"Title":"newtest","Path":"\\newtest"},{"Title":"test","Path":"\\test"}]}`，若失败，返回`{"isSucceeded": false, "msg": "错误详情"}`。
 
 ----------
 
