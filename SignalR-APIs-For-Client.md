@@ -143,11 +143,12 @@ Email | string | git所需要的电子邮箱地址
 文件相对路径 | string | 表示欲执行代码联想的代码文件的响度路径
 行号 | int | 欲执行代码联想的位置（行）
 列号 | int | 欲执行代码联想的位置（列）
+字符串 | string | 欲执行代码联想的字符或字符串
 代码内容 | string | 客户端传递的当前编辑中的代码内容
 
 **介绍**
 
-该方法被Invoke时，将调用OmniSharp HOST的autocomplete接口，如果调用出错，则不执行任何动作，若调用成功，则回调客户端的[OnAutoCompleteJsonReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Node/###OnAutoCompleteJsonReceived)方法，将全部OmniSharp反馈的JSON内容反馈给客户端。
+成功时返回json样式：`{"isSucceeded": "true", "msg": "[{"CompletionText":"string","Description":null,"DisplayText":"string","RequiredNamespaceImport":null,"MethodHeader":null,"ReturnType":null,"Snippet":"string","Kind":null},{"CompletionText":"String","Description":null,"DisplayText":"string","RequiredNamespaceImport":null,"MethodHeader":"string","ReturnType":null,"Snippet":"string$0","Kind":null}]"}`, 失败时返回：`{"isSucceeded": "false", "msg": "错误详情"}`。
 
 ----------
 
