@@ -11,7 +11,9 @@ gitUserEmail | string | git所需要的电子邮箱地址
 gitUserPassword | string | git所需要的电子邮箱地址
 **介绍**
 
-
+返回值 
+     isSucceeded 是否成功
+     msg  "Success OpenProject"  / <error> 错误信息
 
 该方法被Invoke时，会检测项目是否被Clone过，如果没有Clone则执行Clone动作。克隆完毕或已经存在项目则节点端会在拼合后的绝对路径中启动OmniSharp服务端，并在节点端端口占用表中检查，避免OmniSharp端口冲突（默认情况下OmniSharp端口为2000）。
 
