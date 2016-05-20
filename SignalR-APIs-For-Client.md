@@ -4,13 +4,14 @@
 
 参数 | 类型 | 备注
 ----|------|----
-项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
-Git源 | string | HTTPS或GIT协议
-SSH Key | string | git所需要的ssh key
-Name | string | git所需要的昵称
-Email | string | git所需要的电子邮箱地址
-
+projectName | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+gitUrl | string | HTTPS 或 GIT 协议
+gitUserNickName | string | git所需要的昵称
+gitUserEmail | string | git所需要的电子邮箱地址
+gitUserPassword | string | git所需要的电子邮箱地址
 **介绍**
+
+
 
 该方法被Invoke时，会检测项目是否被Clone过，如果没有Clone则执行Clone动作。克隆完毕或已经存在项目则节点端会在拼合后的绝对路径中启动OmniSharp服务端，并在节点端端口占用表中检查，避免OmniSharp端口冲突（默认情况下OmniSharp端口为2000）。
 
